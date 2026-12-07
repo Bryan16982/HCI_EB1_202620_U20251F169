@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conecta Empleo - Portal de Reserva de Citas Médicas accesible (WCAG 2.2) con asistencia de IA y lector de voz.">
+  <title>Conecta Empleo | Salud — Reserva de Citas Accesible</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- PRINCIPIO WCAG 2.2 (2.4.1 Omitir bloques): Enlace de salto para navegación exclusiva por teclado -->
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- PRINCIPIO HCI: Paleta 30% Azul (#1E3A8A) para transmitir estabilidad y seguridad institucional -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <span class="brand-badge" aria-hidden="true">CE</span>
+        <div>
+          <p class="brand-title">Conecta Empleo</p>
+          <p class="brand-subtitle">Plataforma de Gestión y Salud Accesible</p>
+        </div>
+      </div>
+
+      <!-- PRINCIPIO HCI (Usabilidad - Consistencia y estándares): Navegación por pestañas WAI-ARIA para alternar las 3 vistas -->
+      <nav aria-label="Vistas por segmento de público objetivo" class="main-nav">
+        <div role="tablist" aria-label="Segmentos de usuario" class="tablist">
+          <button
+            type="button"
+            role="tab"
+            id="tab-pacientes"
+            aria-selected="true"
+            aria-controls="panel-pacientes"
+            tabindex="0"
+            class="tab-btn active">
+            1. Pacientes (Web)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-medicos"
+            aria-selected="false"
+            aria-controls="panel-medicos"
+            tabindex="-1"
+            class="tab-btn">
+            2. Especialistas
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-admin"
+            aria-selected="false"
+            aria-controls="panel-admin"
+            tabindex="-1"
+            class="tab-btn">
+            3. Clínicas y Gestión
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PRINCIPIO WCAG 2.2 (4.1.3 Mensajes de estado): Región dinámica anunciada automáticamente por lectores de pantalla -->
+  <div class="container">
+    <div id="mensaje-estado" role="status" aria-live="polite" class="status-banner">
+      Bienvenido a Conecta Empleo Salud. Vista activa: Pacientes (Web).
+    </div>
+  </div>
+
+  <!-- PRINCIPIO HCI: Paleta 60% Blanco (#FFFFFF) dominante en áreas de lectura para limpieza visual y contraste WCAG AA -->
+  <main id="contenido-principal" class="container main-content">
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 1: PACIENTES (WEB) — Basada fielmente en el wireframe a lápiz   -->
+    <!-- ===================================================================== -->
+    <section
+      id="panel-pacientes"
+      role="tabpanel"
+      aria-labelledby="tab-pacientes"
+      class="view-panel active">
+
+      <!-- Encabezado fiel al bosquejo: Ícono lector izquierda + Saludo Víctor + Ícono Corazón SALUD derecha -->
+      <article class="wireframe-top-bar" aria-label="Bienvenida y herramientas de lectura">
+        <div class="greeting-block">
+          <!-- Ícono superior izquierdo del boceto: Acceso rápido al Lector de Texto -->
+          <button
+            type="button"
+            id="btn-toggle-lector"
+            class="icon-reader-btn"
+            aria-expanded="true"
+            aria-controls="panel-lector-voz"
+            title="Abrir o contraer lector de texto por voz">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="8" y1="13" x2="16" y2="13"></line>
+              <line x1="8" y1="17" x2="13" y2="17"></line>
+            </svg>
+            <span class="sr-only">Lector de texto</span>
+          </button>
+
+          <div>
+            <h1 class="wireframe-title">¡Hola Víctor!</h1>
+            <p class="wireframe-subtitle">Bienvenido a la reserva de citas</p>
+          </div>
+        </div>
+
+        <!-- Ícono superior derecho del boceto: Corazón + SALUD -->
+        <div class="salud-logo" aria-label="Módulo Salud">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="2" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="salud-text">SALUD</span>
+        </div>
+      </article>
+
+      <!-- PRINCIPIO HCI (Diseño Inclusivo - "Piensa en la situación del usuario" + Funcionalidad Clave 2):
+           Lector de texto integrado con control de volumen ajustable para pacientes ciegos o con baja visión -->
+      <section id="panel-lector-voz" class="reader-toolbar" aria-label="Lector de texto accesible con control de volumen">
+        <div class="reader-info">
+          <h2 class="reader-heading">Lector de texto accesible</h2>
+          <p class="reader-desc">Escucha el formulario y las recomendaciones de IA ajustando el volumen a tu comodidad.</p>
+        </div>
+
+        <div class="reader-controls">
+          <div class="volume-control">
+            <label for="volumen-lector">Volumen de lectura: <strong id="valor-volumen">80%</strong></label>
+            <input
+              type="range"
+              id="volumen-lector"
+              name="volumen-lector"
+              min="0"
+              max="1"
+              step="0.1"
+              value="0.8">
+          </div>
+
+          <div class="reader-buttons">
+            <button type="button" id="btn-leer-todo" class="btn-secondary">
+              Leer formulario
+            </button>
+            <button type="button" id="btn-leer-ia" class="btn-secondary">
+              Leer tabla IA
+            </button>
+            <button type="button" id="btn-detener-lector" class="btn-outline">
+              Detener voz
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRINCIPIO HCI (Paleta 10% Verde #16A34A): Barra de progreso que comunica avance de la reserva -->
+      <section class="progress-section" aria-label="Progreso de reserva de cita">
+        <div class="progress-header">
+          <span id="texto-progreso">Progreso de tu reserva: <strong>40% completado</strong></span>
+          <span class="badge-acento">Paso guiado</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-labelledby="texto-progreso" id="barra-progreso-contenedor">
+          <div class="progress-fill" id="barra-progreso-fill" style="width: 40%;"></div>
+        </div>
+      </section>
+
+      <!-- Cuadrícula principal fiel al wireframe: Columna izquierda (Formulario + Tabla IA) y Columna derecha (Glosario Técnico) -->
+      <div class="wireframe-grid">
+
+        <!-- COLUMNA IZQUIERDA: Formulario de filtrado y Tabla IA -->
+        <div class="wireframe-main-col">
+          <!-- PRINCIPIO HCI (Funcionalidad Clave 1): Formulario que filtra doctores y clínicas según necesidades
+               para reducir el estrés del paciente sin perder tiempo yendo presencialmente -->
+          <form id="form-reserva-cita" class="card-section" novalidate>
+
+            <!-- CAMPO 1 DEL WIREFRAME: Proporcionamos tu dirección -->
+            <div class="form-group">
+              <label for="direccion-paciente" class="wireframe-label">Proporcionamos tu dirección</label>
+              <div class="input-with-action">
+                <input
+                  type="text"
+                  id="direccion-paciente"
+                  name="direccion"
+                  class="text-input"
+                  placeholder="Ej. Av. La Marina 2150, San Miguel"
+                  autocomplete="street-address"
+                  required>
+                <button type="button" id="btn-autocompletar-dir" class="btn-helper">
+                  Detectar ubicación
+                </button>
+              </div>
+              <p class="field-hint">Usamos tu dirección para priorizar las clínicas más cercanas a ti.</p>
+            </div>
+
+            <!-- CAMPO 2 DEL WIREFRAME: El servicio que deseas es: -->
+            <!-- PRINCIPIO HCI (Usabilidad - Consistencia y estándares): Términos consistentes vinculados al Glosario Técnico -->
+            <fieldset class="form-group fieldset-clean">
+              <legend class="wireframe-label">El servicio que deseas es:</legend>
+              <div class="radio-grid-3">
+                <label for="serv-medico" class="radio-card">
+                  <input type="radio" id="serv-medico" name="servicio" value="Serv. Médico" checked>
+                  <span>
+                    <abbr title="Servicio Médico" data-glosario="serv">Serv.</abbr> Médico
+                  </span>
+                </label>
+
+                <label for="consulta-especializada" class="radio-card">
+                  <input type="radio" id="consulta-especializada" name="servicio" value="Consulta especializada">
+                  <span>
+                    Consulta <abbr title="Especializada: Atención por médico especialista" data-glosario="esp">especializada</abbr>
+                  </span>
+                </label>
+
+                <label for="actividad-preventiva" class="radio-card">
+                  <input type="radio" id="actividad-preventiva" name="servicio" value="Actividad preventiva">
+                  <span>
+                    Actividad <abbr title="Preventiva: Chequeos y detección temprana" data-glosario="prev">preventiva</abbr>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- CAMPO 3 DEL WIREFRAME: Clínicas disponibles (1. San Miguel, 2. San Pablo, 3. Hospital Lima) -->
+            <fieldset class="form-group fieldset-clean">
+              <legend class="wireframe-label">Clínicas disponibles</legend>
+              <div class="radio-grid-3" id="contenedor-clinicas">
+                <label for="clinica-san-miguel" class="radio-card">
+                  <input type="radio" id="clinica-san-miguel" name="clinica" value="San Miguel" checked>
+                  <span><strong>1.</strong> San Miguel</span>
+                </label>
+
+                <label for="clinica-san-pablo" class="radio-card">
+                  <input type="radio" id="clinica-san-pablo" name="clinica" value="San Pablo">
+                  <span><strong>2.</strong> San Pablo</span>
+                </label>
+
+                <label for="clinica-hospital-lima" class="radio-card">
+                  <input type="radio" id="clinica-hospital-lima" name="clinica" value="Hospital Lima">
+                  <span><strong>3.</strong> Hospital Lima</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- CAMPO 4 DEL WIREFRAME: Día de cita -->
+            <div class="form-group">
+              <label for="dia-cita" class="wireframe-label">Día de cita</label>
+              <div class="date-input-wrapper">
+                <input
+                  type="date"
+                  id="dia-cita"
+                  name="dia-cita"
+                  class="date-input"
+                  required>
+              </div>
+            </div>
+
+            <!-- CAMPO 5 DEL WIREFRAME: Doctores disponibles (Arroyo, Salvador / Gimenez, Miguel + filtro dinámico) -->
+            <fieldset class="form-group fieldset-clean">
+              <legend class="wireframe-label">Doctores disponibles</legend>
+              <p class="field-hint" id="resumen-filtro-doctores">
+                Mostrando especialistas compatibles con tu servicio y clínica seleccionados:
+              </p>
+              <div class="radio-grid-2" id="contenedor-doctores">
+                <label for="doc-arroyo" class="radio-card doctor-radio-card">
+                  <input type="radio" id="doc-arroyo" name="doctor" value="Arroyo, Salvador" checked>
+                  <span>
+                    <strong>Arroyo, Salvador</strong>
+                    <small class="doc-meta">Medicina General y Preventiva • San Miguel</small>
+                  </span>
+                </label>
+
+                <label for="doc-gimenez" class="radio-card doctor-radio-card">
+                  <input type="radio" id="doc-gimenez" name="doctor" value="Gimenez, Miguel">
+                  <span>
+                    <strong>Gimenez, Miguel</strong>
+                    <small class="doc-meta">Consulta Especializada • San Pablo / Hospital Lima</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- CAMPO 6 DEL WIREFRAME: Tabla comparativa (Generado por IA) -->
+            <!-- PRINCIPIO HCI (Human-AI Interaction + Interacción: Autonomía y Simplicidad):
+                 La IA compara doctores por recomendaciones para facilitar la decisión, pero el usuario conserva
+                 el control total para aceptar la recomendación o elegir por sí solo. -->
+            <section class="ai-comparison-box" aria-labelledby="titulo-tabla-ia">
+              <div class="ai-box-header">
+                <div>
+                  <h2 id="titulo-tabla-ia" class="wireframe-label no-margin">
+                    Tabla comparativa (<abbr title="Inteligencia Artificial" data-glosario="ia">Generado por IA</abbr>)
+                  </h2>
+                  <p class="ai-subtitle">Comparación objetiva por recomendaciones de pacientes y disponibilidad.</p>
+                </div>
+
+                <!-- Control de usuario sobre el criterio de IA -->
+                <div class="ai-filter-control">
+                  <label for="criterio-ia" class="sr-only">Ordenar tabla IA por</label>
+                  <select id="criterio-ia" class="select-compact">
+                    <option value="recomendaciones">Priorizar recomendaciones</option>
+                    <option value="espera">Priorizar menor espera</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Controles explícitos de Autonomía y Simplicidad -->
+              <div class="ai-control-bar" role="group" aria-label="Control del usuario sobre la recomendación de IA">
+                <button type="button" id="btn-aceptar-ia" class="btn-accent-small">
+                  Aceptar recomendación de IA
+                </button>
+                <button type="button" id="btn-decidir-manual" class="btn-outline-small">
+                  Decidir por mí mismo
+                </button>
+                <span id="estado-decision-usuario" class="decision-badge">
+                  Modo: Selección manual libre
+                </span>
+              </div>
+
+              <div class="table-responsive">
+                <table class="comparison-table">
+                  <caption class="sr-only">
+                    Tabla comparativa de doctores disponibles generada por Inteligencia Artificial
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Doctor</th>
+                      <th scope="col">Clínica y <abbr title="Servicio" data-glosario="serv">Serv.</abbr></th>
+                      <th scope="col">Recomendaciones</th>
+                      <th scope="col">Espera est.</th>
+                      <th scope="col">Sugerencia IA</th>
+                      <th scope="col">Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbody-tabla-ia">
+                    <!-- Renderizado dinámico accesible desde script.js -->
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Botón principal CTA (10% Verde Acento: Progreso / Confirmación) -->
+            <div class="form-actions">
+              <button type="submit" class="btn-primary-cta">
+                Confirmar reserva de cita
+              </button>
+              <button type="reset" id="btn-limpiar-form" class="btn-outline">
+                Restablecer formulario
+              </button>
+            </div>
+          </form>
+
+          <!-- Comprobante dinámico tras confirmar la cita -->
+          <article id="comprobante-cita" class="confirmation-card" hidden aria-live="polite">
+            <h2>Cita reservada con éxito</h2>
+            <p id="detalle-comprobante"></p>
+          </article>
+        </div>
+
+        <!-- COLUMNA DERECHA DEL WIREFRAME: Glosario Técnico -->
+        <!-- PRINCIPIO HCI (Funcionalidad Clave 3 + Usabilidad - Consistencia y estándares):
+             Reduce el desentendimiento de términos médicos y abreviaturas en la web -->
+        <aside class="wireframe-sidebar" aria-labelledby="titulo-glosario">
+          <section class="glossary-card">
+            <div class="glossary-header">
+              <h2 id="titulo-glosario" class="glossary-title">Glosario Técnico</h2>
+              <span class="glossary-tag">Ayuda clara</span>
+            </div>
+            <p class="glossary-intro">
+              Definiciones rápidas de los términos usados en esta plataforma:
+            </p>
+            <ul class="glossary-list" id="lista-glosario">
+              <li class="glossary-item" data-term="serv">
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Serv. = Servicio</strong>
+                  <p>Tipo de atención médica general o asistencial que solicita el paciente.</p>
+                </div>
+              </li>
+              <li class="glossary-item" data-term="esp">
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Esp. = Consulta especializada</strong>
+                  <p>Evaluación dirigida por un médico especialista en un área clínica concreta.</p>
+                </div>
+              </li>
+              <li class="glossary-item" data-term="prev">
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Prev. = Actividad preventiva</strong>
+                  <p>Chequeos periódicos, vacunas y despistajes para cuidar tu salud antes de enfermar.</p>
+                </div>
+              </li>
+              <li class="glossary-item" data-term="ia">
+                <span class="check-icon" aria-hidden="true">✓</span>
+                <div>
+                  <strong>IA = Tabla comparativa</strong>
+                  <p>Herramienta de apoyo que resume opiniones de pacientes; tú siempre tienes la última palabra.</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Resumen breve de principios HCI aplicados en la vista -->
+          <section class="hci-summary-card" aria-labelledby="titulo-hci-card">
+            <h2 id="titulo-hci-card" class="hci-card-title">Principios HCI Activos</h2>
+            <ul class="hci-principles-list">
+              <li><strong>Diseño Inclusivo:</strong> Lector de voz con volumen regulable según la situación del usuario.</li>
+              <li><strong>Usabilidad:</strong> Consistencia léxica entre formulario y glosario técnico.</li>
+              <li><strong>Interacción:</strong> Autonomía para seguir o ignorar la tabla IA con simplicidad.</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 2: ESPECIALISTAS (Segmento 2 — Consistencia contextual)          -->
+    <!-- ===================================================================== -->
+    <section
+      id="panel-medicos"
+      role="tabpanel"
+      aria-labelledby="tab-medicos"
+      hidden
+      class="view-panel">
+      <article class="card-section">
+        <span class="badge-acento">Segmento 2 • Médicos y Especialistas</span>
+        <h1 class="wireframe-title">Agenda de Atención Clínica</h1>
+        <p class="wireframe-subtitle">
+          Terminología estandarizada en resultados, pruebas y derivaciones según el contexto clínico.
+        </p>
+
+        <div class="table-responsive">
+          <table class="comparison-table">
+            <caption class="sr-only">Pacientes programados para hoy</caption>
+            <thead>
+              <tr>
+                <th scope="col">Paciente</th>
+                <th scope="col">Servicio requerido</th>
+                <th scope="col">Sede</th>
+                <th scope="col">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Víctor Manuel R.</td>
+                <td>Serv. Médico</td>
+                <td>1. San Miguel</td>
+                <td><span class="badge-acento">Confirmado</span></td>
+              </tr>
+              <tr>
+                <td>Lucía Fernández</td>
+                <td>Consulta especializada</td>
+                <td>2. San Pablo</td>
+                <td><span class="badge-acento">En espera</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 3: CLÍNICAS Y GESTIÓN (Segmento 3 — Consistencia de términos)   -->
+    <!-- ===================================================================== -->
+    <section
+      id="panel-admin"
+      role="tabpanel"
+      aria-labelledby="tab-admin"
+      hidden
+      class="view-panel">
+      <article class="card-section">
+        <span class="badge-acento">Segmento 3 • Gestión de Sedes</span>
+        <h1 class="wireframe-title">Disponibilidad por Sede</h1>
+        <p class="wireframe-subtitle">
+          Mantenimiento de términos unificados para monitoreo de capacidad en tiempo real.
+        </p>
+
+        <div class="radio-grid-3">
+          <article class="stat-card">
+            <h2>1. San Miguel</h2>
+            <p class="stat-number">92%</p>
+            <p>Disponibilidad en Serv. Médico y Actividad preventiva.</p>
+          </article>
+          <article class="stat-card">
+            <h2>2. San Pablo</h2>
+            <p class="stat-number">85%</p>
+            <p>Alta demanda en Consulta especializada.</p>
+          </article>
+          <article class="stat-card">
+            <h2>3. Hospital Lima</h2>
+            <p class="stat-number">96%</p>
+            <p>Atención integral y pruebas diagnósticas.</p>
+          </article>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Pie de página semántico (30% Azul secundario) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Conecta Empleo — Módulo Salud</strong> • Diseñado bajo pautas WCAG 2.2 AA y principios de Interacción Humano-Computador (HCI).</p>
+      <p class="footer-note">Paleta 60-30-10: Blanco (limpieza), Azul (estabilidad y seguridad) y Verde (progreso).</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
